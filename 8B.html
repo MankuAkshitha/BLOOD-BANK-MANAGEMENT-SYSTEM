@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background: #b30000;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+    }
+    section {
+      background: #fff;
+      margin: 40px auto;
+      padding: 30px;
+      width: 95%;
+      max-width: 1000px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background: #ffe6e6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 10px 10px 0 0;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #b30000;
+      color: white;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #990000;
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Registration Details</h1></header>
+  <section>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Blood Group</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody id="detailsBody">
+        <!-- JavaScript will populate this -->
+      </tbody>
+    </table>
+
+    <button class="btn" onclick="clearData()">Clear All</button>
+    <a class="btn" href="7B.html">THANKS</a>
+    <a class="btn" href="6B.html">NEXT</a>
+  </section>
+  <footer><p>&copy; 2025 Blood Bank System</p></footer>
+
+  <script>
+    function loadDetails() {
+      const detailsBody = document.getElementById("detailsBody");
+      detailsBody.innerHTML = "";
+
+      const registrations = JSON.parse(localStorage.getItem("registrations")) || [];
+      if (registrations.length === 0) {
+        detailsBody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>No registrations found.</td></tr>";
+        return;
+      }
+
+      registrations.forEach(person => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${person.name}</td>
+          <td>${person.age}</td>
+          <td>${person.gender}</td>
+          <td>${person.blood}</td>
+          <td>${person.phone}</td>
+          <td>${person.address}</td>
+          <td>${person.donorOrRequester}</td>
+        `;
+        detailsBody.appendChild(row);
+      });
+    }
+
+    function clearData() {
+      if (confirm("Clear all registration data?")) {
+        localStorage.removeItem("registrations");
+        loadDetails();
+      }
+    }
+
+    window.onload = loadDetails;
+  </script>
+</body>
+</html>
